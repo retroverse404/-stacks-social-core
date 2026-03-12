@@ -1,6 +1,6 @@
 # stx-room-api (Hub_v1)
 
-Last updated: 2026-03-12 12:38 IST
+Last updated: 2026-03-12 17:00 IST
 
 Backend and frontend for live voice rooms with lobby flow and Stacks-ready object linking.
 
@@ -40,6 +40,27 @@ Backend and frontend for live voice rooms with lobby flow and Stacks-ready objec
 - Wallet link and object binding endpoints now
 - On-chain settlement/contracts as next phase
 
+## Clarity Contract Examples (Added)
+
+- `clarity/contracts/btchub-lobby.clar`
+  - on-chain lobby lifecycle + flow-state anchoring
+- `clarity/contracts/btchub-objects.clar`
+  - on-chain object binding and owner-gated updates
+
+These examples are included to prove contract architecture direction and ecosystem alignment.
+
+## Contract Diagram
+
+```mermaid
+flowchart LR
+    A[Room API Off-chain] --> B[btchub-lobby.clar]
+    A --> C[btchub-objects.clar]
+    B --> D[Flow states<br/>lobby room module action closed]
+    C --> E[Object binding<br/>object-id contract-id token-id]
+    D --> F[Future rewards settlement]
+    E --> F
+```
+
 ## System Diagram
 
 ```mermaid
@@ -78,6 +99,10 @@ Stacks-ready endpoints (off-chain now):
 Hub_v1/
   backend/
     src/server.ts
+  clarity/
+    contracts/
+      btchub-lobby.clar
+      btchub-objects.clar
   frontend/
     src/components/
       VoiceRoom.tsx
@@ -139,6 +164,11 @@ Phase 3:
 - rewards/settlement contract path
 - x402 paid endpoint integration
 
+## Ecosystem References
+
+- Trustless Rewards Smart Contract: `https://gamefi-stacks.gitbook.io/stacks-degens-gaming-universe/trustless-rewards/smart-contract`
+- Flow Lobbies: `https://gamefi-stacks.gitbook.io/stacks-degens-gaming-universe/trustless-rewards/flow-lobbies`
+
 ## Progress Log
 
 - 2026-03-12 09:44 IST: initial scaffold
@@ -147,3 +177,5 @@ Phase 3:
 - 2026-03-12 12:26 IST: grant architecture plan added (`Ecosystem/stacks/BTCHUB_GRANT_ARCHITECTURE_PLAN.md`)
 - 2026-03-12 12:31 IST: architecture/flow/roadmap diagrams added in grant plan
 - 2026-03-12 12:38 IST: README tightened for grant reviewers and repo publication
+- 2026-03-12 16:58 IST: added Clarity contract examples (`btchub-lobby`, `btchub-objects`)
+- 2026-03-12 17:00 IST: added contract architecture diagram + ecosystem references in README
